@@ -18,15 +18,8 @@ def createNode(value) -> List:
     """
     return List(value)
 
-def deleteHelper(List) -> None:
-    """Do nothing; deletion helper is unimplemented.
 
-    Time complexity: O(1).
-    """
-    pass
-
-
-def insert(head: List, index: int, value: int) -> List:
+def insert(head: List | None, index: int, value: int) -> List:
     """Insert a value before the given index.
 
     Time complexity: O(n).
@@ -74,7 +67,7 @@ def insert(head: List, index: int, value: int) -> List:
     
     return head
 
-def delete_value(head: List, value: int) -> List:
+def delete_value(head: List | None, value: int) -> List | None:
     """Delete the first node matching the value.
 
     Time complexity: O(n).
@@ -94,17 +87,13 @@ def delete_value(head: List, value: int) -> List:
     # prev = 7
     # curr = 8
 
-    while curr.next is not None:
+    while curr is not None:
         if curr.val == value:
             prev.next = curr.next
             return head
 
         prev = curr
         curr = curr.next
-
-    # final check we're at the tail
-    if curr.val == value:
-        prev.next = None
 
     return head
 
@@ -136,7 +125,7 @@ def delete_at(head: List | None, index: int) -> List | None:
     curr.next = curr.next.next
     return head
 
-def append(head: List, value: int) -> List:
+def append(head: List | None, value: int) -> List:
     """Add a value to the end of the list.
 
     Time complexity: O(n).
@@ -153,7 +142,7 @@ def append(head: List, value: int) -> List:
     return head
 
 
-def prepend(head: List, value: int) -> List:
+def prepend(head: List | None, value: int) -> List:
     """Add a value to the start of the list.
 
     Time complexity: O(1).

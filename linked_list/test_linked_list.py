@@ -110,6 +110,47 @@ def test_delete_value_from_empty_list():
 
     assert new_head is None
 
+
+def test_delete_value_first_match_in_middle(head):
+    head.next.next.next.val = 8
+
+    new_head = linked_list.delete_value(head, 8)
+
+    assert new_head is head
+    assert_values(new_head, [7, 6, 8])
+
+
+def test_delete_value_first_match_at_head(head):
+    head.next.next.next.val = 7
+
+    new_head = linked_list.delete_value(head, 7)
+
+    assert_values(new_head, [8, 6, 7])
+
+
+def test_delete_value_missing_value(head):
+    new_head = linked_list.delete_value(head, 42)
+
+    assert new_head is head
+    assert_values(new_head, [7, 8, 6, 19])
+
+
+def test_delete_value_only_matching_node():
+    head = linked_list.createNode(7)
+
+    new_head = linked_list.delete_value(head, 7)
+
+    assert new_head is None
+
+
+def test_delete_value_missing_value_single_node():
+    head = linked_list.createNode(7)
+
+    new_head = linked_list.delete_value(head, 42)
+
+    assert new_head is head
+    assert_values(new_head, [7])
+
 def test_delete_at_head(head):
     new_head = linked_list.delete_at(head, 0)
 
