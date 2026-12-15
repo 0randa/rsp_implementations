@@ -1,9 +1,5 @@
-"""Tests for binary_tree.py."""
+"""Tests for binary_tree.py. Run with: uv run pytest"""
 
-import unittest
+import binary_tree
 
-# TODO: write tests.
-
-
-if __name__ == "__main__":
-    unittest.main()
+# TODO: write tests as plain functions named test_*, using assert.

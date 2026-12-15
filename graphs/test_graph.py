@@ -1,9 +1,5 @@
-"""Tests for graph.py."""
+"""Tests for graph.py. Run with: uv run pytest"""
 
-import unittest
+import graph
 
-# TODO: write tests.
-
-
-if __name__ == "__main__":
-    unittest.main()
+# TODO: write tests as plain functions named test_*, using assert.

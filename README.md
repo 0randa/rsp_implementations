@@ -10,14 +10,8 @@ Python implementations of core data structures and graph algorithms, each with i
 | Recursive depth-first search | `graphs/dfs.py` |
 | Iterative (while-loop) breadth-first search | `graphs/bfs.py` |
 
-Tests sit beside each file as `test_<name>.py`. Run one folder's tests from the repository root, for example:
+Tests sit beside each file as `test_<name>.py`. Dependencies are managed with [uv](https://docs.astral.sh/uv/). Run every test from the repository root with:
 
 ```
-python3 -m unittest discover -v -s graphs
-```
-
-Or run every folder:
-
-```
-for d in linked_list binary_tree graphs; do python3 -m unittest discover -v -s "$d"; done
+uv run pytest
 ```

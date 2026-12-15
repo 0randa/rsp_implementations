@@ -1,9 +1,5 @@
-"""Tests for dfs.py."""
+"""Tests for dfs.py. Run with: uv run pytest"""
 
-import unittest
+import dfs
 
-# TODO: write tests.
-
-
-if __name__ == "__main__":
-    unittest.main()
+# TODO: write tests as plain functions named test_*, using assert.
