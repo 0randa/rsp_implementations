@@ -5,10 +5,10 @@ import pytest
 
 @pytest.fixture
 def head():
-    node1 = linked_list.createNode(7)
-    node2 = linked_list.createNode(8)
-    node3 = linked_list.createNode(6)
-    node4 = linked_list.createNode(19)
+    node1 = linked_list.create_node(7)
+    node2 = linked_list.create_node(8)
+    node3 = linked_list.create_node(6)
+    node4 = linked_list.create_node(19)
     node1.next = node2
     node2.next = node3
     node3.next = node4
@@ -136,7 +136,7 @@ def test_delete_value_missing_value(head):
 
 
 def test_delete_value_only_matching_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.delete_value(head, 7)
 
@@ -144,7 +144,7 @@ def test_delete_value_only_matching_node():
 
 
 def test_delete_value_missing_value_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.delete_value(head, 42)
 
@@ -178,7 +178,7 @@ def test_delete_at_from_empty_list():
 
 
 def test_delete_at_only_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.delete_at(head, 0)
 
@@ -214,7 +214,7 @@ def test_delete_at_out_of_range(head, index):
 
 
 def test_delete_at_out_of_range_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     with pytest.raises(IndexError):
         linked_list.delete_at(head, 1)
@@ -234,7 +234,7 @@ def test_insert_out_of_range_empty_list(index):
 
 
 def test_insert_at_end_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.insert(head, 1, 42)
 
@@ -256,7 +256,7 @@ def test_append_to_empty_list():
 
 
 def test_append_to_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.append(head, 42)
 
@@ -279,7 +279,7 @@ def test_prepend_to_empty_list():
 
 
 def test_prepend_to_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     new_head = linked_list.prepend(head, 42)
 
@@ -321,7 +321,7 @@ def test_search_empty_list():
 
 
 def test_search_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     found = linked_list.search(head, 7)
 
@@ -330,7 +330,7 @@ def test_search_single_node():
 
 
 def test_search_missing_value_single_node():
-    head = linked_list.createNode(7)
+    head = linked_list.create_node(7)
 
     found = linked_list.search(head, 42)
 

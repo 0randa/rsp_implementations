@@ -11,7 +11,7 @@ class List:
         self.val = val
         self.next = next
 
-def createNode(value) -> List:
+def create_node(value) -> List:
     """Create a node containing the value.
 
     Time complexity: O(1).
@@ -32,10 +32,10 @@ def insert(head: List | None, index: int, value: int) -> List:
     if head is None:
         if index > 0:
             raise IndexError("index out of range")
-        return createNode(value)
+        return create_node(value)
 
     if index == 0:
-        new_head = createNode(value)
+        new_head = create_node(value)
         new_head.next = head
         return new_head
 
@@ -50,7 +50,7 @@ def insert(head: List | None, index: int, value: int) -> List:
         raise IndexError("index out of range")
 
 
-    new_node = createNode(value)
+    new_node = create_node(value)
 
 
     # 7 -> 8 -> 9
@@ -61,9 +61,9 @@ def insert(head: List | None, index: int, value: int) -> List:
 
     curr.next = new_node
 
-    # newNode.next = curr.next
+    # new_node.next = curr.next
     # 8.next = 5
-    # curr.next = newNode
+    # curr.next = new_node
     
     return head
 
@@ -131,14 +131,14 @@ def append(head: List | None, value: int) -> List:
     Time complexity: O(n).
     """
     if head is None:
-        return createNode(value)
+        return create_node(value)
 
     curr = head
 
     while curr.next is not None:
         curr = curr.next 
 
-    curr.next = createNode(value)
+    curr.next = create_node(value)
     return head
 
 
@@ -147,13 +147,13 @@ def prepend(head: List | None, value: int) -> List:
 
     Time complexity: O(1).
     """
-    newNode = createNode(value)
+    new_node = create_node(value)
     if head is None:
-        return newNode
+        return new_node
 
-    newNode.next = head
+    new_node.next = head
 
-    return newNode
+    return new_node
     
 
 def search(head: List | None, value: int) -> List | None:
