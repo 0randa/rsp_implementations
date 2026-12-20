@@ -28,6 +28,10 @@ class Graph:
         """
         return self.directed
 
+    def get_num_vertices(self) -> int:
+        """returns the number of vertices"""
+        return self.num_vertices
+
 def insert_helper(adj_list, dest, weight=1):
     """
     our insert is O(n), although there can be faster methods, like inserting at the head to make it O(1)
