@@ -1,13 +1,10 @@
 """binary tree."""
 
-# TODO: design and implement.
 class Tree:
     def __init__(self, val = 0, left = None, right = None):
         self.val = val
         self.left = left
         self.right = right
-        
-
 
 
 def insert(root: Tree | None, value: int) -> Tree:
@@ -43,10 +40,13 @@ def insert(root: Tree | None, value: int) -> Tree:
 def insert_recursive(root: Tree | None, value: int) -> Tree:
     if not root:
         return Tree(value)
+    
+    if root.val == value:
+        raise ValueError("duplicate value!")
 
-    if value < root.left:
+    if value < root.val:
         root.left = insert_recursive(root.left, value)
-    if value > root.right:
+    if value > root.val:
         root.right = insert_recursive(root.right, value)
 
     return root
